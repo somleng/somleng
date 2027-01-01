@@ -76,12 +76,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install libvips
           sudo apt-get install ffmpeg
+          sudo apt-get install -y gcc-14 g++-14
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         env:
-          CXXFLAGS: "-Wno-error=return-type"
-          CPPFLAGS: "-Wno-error=return-type"
+          CC: gcc-14
+          CXX: g++-14
         with:
           bundler-cache: true
 
