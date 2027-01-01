@@ -85,6 +85,11 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Show grpc build error
+        if: failure()
+        run: |
+          grep -n -C 5 "error:" vendor/bundle/ruby/4.1.0/build_info/grpc-*.gem_make.out || tail -n 100 vendor/bundle/ruby/4.1.0/build_info/grpc-*.gem_make.out
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
