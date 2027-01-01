@@ -788,7 +788,7 @@ FactoryBot.define do
 
   factory :oauth_application do
     name { "My Application" }
-    redirect_uri { "urn:ietf:wg:oauth:2.0:oob" }
+    redirect_uri { "https://example.com/oauth/callback" }
 
     trait :carrier do
       association :owner, factory: :carrier

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_10_141916) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_022523) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -235,6 +235,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_141916) do
     t.index ["schedule_id"], name: "index_destination_tariffs_on_schedule_id"
     t.index ["sequence_number"], name: "index_destination_tariffs_on_sequence_number", unique: true, order: :desc
     t.index ["tariff_id"], name: "index_destination_tariffs_on_tariff_id", unique: true
+  end
+
+  create_table "devise_invitations", force: :cascade do |t|
+    t.string "invitation_token"
+    t.datetime "invitation_created_at"
+    t.datetime "invitation_sent_at"
+    t.datetime "invitation_accepted_at"
+    t.datetime "superseded_at"
+    t.string "superseded_reason"
+    t.datetime "revoked_at"
+    t.datetime "resource_created_at"
+    t.json "invite_key", default: {}, null: false
+    t.string "invite_key_digest"
+    t.string "invitable_type"
+    t.bigint "invitable_id"
+    t.string "invited_by_type"
+    t.bigint "invited_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["invitable_type", "invitable_id"], name: "index_devise_invitations_on_invitable"
+    t.index ["invitable_type", "invite_key_digest"], name: "index_devise_invitations_on_type_and_invite_key"
+    t.index ["invitation_token"], name: "index_devise_invitations_on_invitation_token", unique: true
+    t.index ["invited_by_type", "invited_by_id"], name: "index_devise_invitations_on_invited_by"
   end
 
   create_table "error_log_notifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -610,7 +633,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_141916) do
     t.index ["phone_number_id"], name: "index_phone_calls_on_phone_number_id"
     t.index ["price_cents"], name: "index_phone_calls_on_price_cents"
     t.index ["price_unit"], name: "index_phone_calls_on_price_unit"
-    t.index ["sequence_number", "last_heartbeat_at"], name: "index_phone_calls_on_sequence_number_for_stale_heartbeats", order: { sequence_number: :desc }, where: "(((status)::text = ANY ((ARRAY['initiated'::character varying, 'ringing'::character varying, 'answered'::character varying])::text[])) AND (last_heartbeat_at IS NOT NULL))"
+    t.index ["sequence_number", "last_heartbeat_at"], name: "index_phone_calls_on_sequence_number_for_stale_heartbeats", order: { sequence_number: :desc }, where: "(((status)::text = ANY (ARRAY[('initiated'::character varying)::text, ('ringing'::character varying)::text, ('answered'::character varying)::text])) AND (last_heartbeat_at IS NOT NULL))"
     t.index ["sequence_number"], name: "index_phone_calls_on_sequence_number", unique: true, order: :desc
     t.index ["sip_trunk_id", "status", "created_at"], name: "index_phone_calls_on_sip_trunk_id_and_status_and_created_at"
     t.index ["sip_trunk_id", "status"], name: "index_phone_calls_on_sip_trunk_id_and_status"
@@ -928,13 +951,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_141916) do
     t.bigserial "sequence_number", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "invitation_token"
-    t.datetime "invitation_created_at", precision: nil
-    t.datetime "invitation_sent_at", precision: nil
-    t.datetime "invitation_accepted_at", precision: nil
     t.integer "invitation_limit"
-    t.string "invited_by_type"
-    t.uuid "invited_by_id"
     t.integer "invitations_count", default: 0
     t.integer "consumed_timestep"
     t.boolean "otp_required_for_login"
@@ -948,9 +965,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_141916) do
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["current_account_membership_id"], name: "index_users_on_current_account_membership_id"
     t.index ["email", "carrier_id"], name: "index_users_on_email_and_carrier_id", unique: true
-    t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
-    t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
-    t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["sequence_number"], name: "index_users_on_sequence_number", unique: true, order: :desc
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
