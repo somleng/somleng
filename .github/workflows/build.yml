@@ -79,11 +79,11 @@ jobs:
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
+        env:
+          CXXFLAGS: "-Wno-error=return-type"
+          CPPFLAGS: "-Wno-error=return-type"
         with:
           bundler-cache: true
-
-      - if: failure()
-        run: cat /home/runner/work/somleng/somleng/vendor/bundle/ruby/4.1.0/gems/grpc-1.86.0/src/ruby/ext/grpc/mkmf.log
 
       - name: Setup Node
         uses: actions/setup-node@v7
