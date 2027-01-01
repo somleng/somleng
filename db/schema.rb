@@ -249,9 +249,9 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_022523) do
     t.json "invite_key", default: {}, null: false
     t.string "invite_key_digest"
     t.string "invitable_type"
-    t.bigint "invitable_id"
+    t.uuid "invitable_id"
     t.string "invited_by_type"
-    t.bigint "invited_by_id"
+    t.uuid "invited_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["invitable_type", "invitable_id"], name: "index_devise_invitations_on_invitable"
@@ -633,7 +633,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_022523) do
     t.index ["phone_number_id"], name: "index_phone_calls_on_phone_number_id"
     t.index ["price_cents"], name: "index_phone_calls_on_price_cents"
     t.index ["price_unit"], name: "index_phone_calls_on_price_unit"
-    t.index ["sequence_number", "last_heartbeat_at"], name: "index_phone_calls_on_sequence_number_for_stale_heartbeats", order: { sequence_number: :desc }, where: "(((status)::text = ANY (ARRAY[('initiated'::character varying)::text, ('ringing'::character varying)::text, ('answered'::character varying)::text])) AND (last_heartbeat_at IS NOT NULL))"
+    t.index ["sequence_number", "last_heartbeat_at"], name: "index_phone_calls_on_sequence_number_for_stale_heartbeats", order: { sequence_number: :desc }, where: "(((status)::text = ANY ((ARRAY['initiated'::character varying, 'ringing'::character varying, 'answered'::character varying])::text[])) AND (last_heartbeat_at IS NOT NULL))"
     t.index ["sequence_number"], name: "index_phone_calls_on_sequence_number", unique: true, order: :desc
     t.index ["sip_trunk_id", "status", "created_at"], name: "index_phone_calls_on_sip_trunk_id_and_status_and_created_at"
     t.index ["sip_trunk_id", "status"], name: "index_phone_calls_on_sip_trunk_id_and_status"

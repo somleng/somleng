@@ -64,8 +64,8 @@ class UpgradeUsersDeviseInvitations < ActiveRecord::Migration[8.1]
         t.datetime :resource_created_at
         t.json :invite_key, null: false, default: {}
         t.string :invite_key_digest
-        t.references :invitable, polymorphic: true
-        t.references :invited_by, polymorphic: true
+        t.references :invitable, type: :uuid, polymorphic: true
+        t.references :invited_by, type: :uuid, polymorphic: true
         t.timestamps
       end
       add_index :devise_invitations, :invitation_token, unique: true

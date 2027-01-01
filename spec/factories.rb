@@ -297,13 +297,12 @@ FactoryBot.define do
     end
 
     trait :invited do
-      invitation_sent_at { Time.current }
-      invitation_token { SecureRandom.urlsafe_base64 }
-    end
-
-    trait :invitation_accepted do
-      invited
-      invitation_accepted_at { Time.current }
+      after(:create) do |user|
+        user.invite!
+        DeviseInvitable::Invitation
+          .where(invitable_type: "User", invitable_id: user.id)
+          .update_all(resource_created_at: user.created_at)
+      end
     end
 
     trait :confirmed do
