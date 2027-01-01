@@ -8,7 +8,7 @@ env:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     outputs:
       matrix: ${{ steps.set-deployment-matrix.outputs.matrix }}
       matrixLength: ${{ steps.set-deployment-matrix.outputs.matrixLength }}
@@ -76,13 +76,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install libvips
           sudo apt-get install ffmpeg
-          sudo apt-get install -y gcc-14 g++-14
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
-        env:
-          CC: gcc-14
-          CXX: g++-14
         with:
           bundler-cache: true
 
