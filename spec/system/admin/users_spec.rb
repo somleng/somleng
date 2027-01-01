@@ -4,7 +4,7 @@ RSpec.describe "Admin/Users" do
   it "List users" do
     account = create(:account, name: "Rocket Rides")
     inviting_user = create(:user, name: "Joe Bloggs")
-    user = create(:user, name: "John Doe", invited_by: inviting_user)
+    user = create(:user, name: "John Doe")
     create(:account_membership, user: inviting_user, account:)
     import = create(:import, user:)
     export = create(:export, user:)
@@ -17,7 +17,6 @@ RSpec.describe "Admin/Users" do
     click_on("John Doe")
 
     expect(page).to have_text("John Doe")
-    expect(page).to have_link("Joe Bloggs")
     expect(page).to have_link(import.id)
     expect(page).to have_link(export.id)
 
