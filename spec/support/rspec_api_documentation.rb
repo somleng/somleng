@@ -13,7 +13,7 @@ RspecApiDocumentation.configure do |config|
   config.request_body_formatter = proc do |params|
     if params.present?
       if params.key?("data")
-        JSON.pretty_generate(params)
+        JSON.pretty_generate(params.deep_stringify_keys)
       else
         params
       end
