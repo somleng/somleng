@@ -89,7 +89,7 @@ group :development do
 end
 
 group :test do
-  gem "capybara"
+  gem "capybara", github: "teamcapybara/capybara"
   gem "email_spec"
   gem "factory_bot_rails"
   gem "mock_redis"

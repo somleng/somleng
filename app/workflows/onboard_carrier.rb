@@ -42,7 +42,7 @@ class OnboardCarrier < ApplicationWorkflow
     OAuthApplication.create!(
       name: carrier.name,
       owner: carrier,
-      redirect_uri: "urn:ietf:wg:oauth:2.0:oob",
+      redirect_uri: "https://example.com/oauth/callback",
       scopes: "carrier_api"
     )
   end

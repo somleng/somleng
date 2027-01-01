@@ -14,7 +14,6 @@ module TwilioAPI
         identity_sid: nil,
         origin: nil,
         phone_number: nil,
-        sid: nil,
         sms_application_sid: nil,
         sms_fallback_method: nil,
         sms_fallback_url: nil,
