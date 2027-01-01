@@ -62,7 +62,7 @@ RSpec.describe NotifyWebhookEndpoint do
 
   it "makes a request with a valid signature" do
     event = create(:event)
-    webhook_endpoint = create(:webhook_endpoint, signing_secret: "secret")
+    webhook_endpoint = create(:webhook_endpoint)
     stub_request(:post, webhook_endpoint.url)
 
     NotifyWebhookEndpoint.call(webhook_endpoint, event)
@@ -73,7 +73,7 @@ RSpec.describe NotifyWebhookEndpoint do
       expect {
         JWT.decode(
           request.headers["Authorization"].sub("Bearer ", ""),
-          "secret",
+          webhook_endpoint.signing_secret,
           true,
           algorithm: "HS256",
           verify_iss: true,

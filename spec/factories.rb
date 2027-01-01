@@ -299,9 +299,7 @@ FactoryBot.define do
     trait :invited do
       after(:create) do |user|
         user.invite!
-        DeviseInvitable::Invitation
-          .where(invitable_type: "User", invitable_id: user.id)
-          .update_all(resource_created_at: user.created_at)
+        DeviseInvitable::Invitation.where(invitable_type: "User", invitable_id: user.id).update_all(resource_created_at: user.created_at)
       end
     end
 
